@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/
+*.spec
+dist/
+build/
+.DS_Store
+app.py
+build.sh
+build_windows.bat

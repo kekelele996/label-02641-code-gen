@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: fileshare-backend
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - ${SHARE_DIR:-shared_data}:/shared
+      - db_data:/app/data
+    environment:
+      - PORT=8080
+      - SHARE_DIR=/shared
+    restart: unless-stopped
+
+  frontend-user:
+    build:
+      context: ./frontend-user
+      dockerfile: Dockerfile
+    container_name: fileshare-frontend
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  shared_data:
+  db_data:
